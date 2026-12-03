@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3D Coastal &amp; Strip Vector Simulator — MAT 154</title>
+  <title>3D Coastal &amp; Strip Vector Simulator + Unit 7 Lab — MAT 154</title>
   <style>
     :root {
-      --panel: rgba(8, 13, 24, 0.86);
+      --panel: rgba(8, 13, 24, 0.88);
       --border: rgba(56, 189, 248, 0.28);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -14,6 +14,7 @@
       --green: #34d399;
       --amber: #fbbf24;
       --rose: #fb7185;
+      --purple: #c084fc;
     }
 
     * {
@@ -40,17 +41,17 @@
       height: 100%;
     }
 
-    /* Top Bar */
+    /* Top Bar - Fixed spacing so no button clips */
     .top-bar {
       position: fixed;
-      top: 12px;
-      left: 14px;
-      right: 14px;
+      top: 10px;
+      left: 12px;
+      right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      z-index: 20;
+      z-index: 25;
       pointer-events: none;
       flex-wrap: wrap;
     }
@@ -65,15 +66,16 @@
       backdrop-filter: blur(12px);
       padding: 4px 8px;
       border-radius: 12px;
+      flex-wrap: wrap;
     }
 
     .badge {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       gap: 7px;
-      padding: 4px 4px;
+      padding: 3px 4px;
     }
 
     .dot {
@@ -89,11 +91,10 @@
       background: rgba(225, 29, 72, 0.92);
       border: 1px solid #fda4af;
       color: #fff;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
       opacity: 0;
       transform: translateY(-6px);
       transition: opacity 0.16s ease, transform 0.16s ease;
@@ -105,12 +106,12 @@
     }
 
     button {
-      background: rgba(30, 41, 59, 0.8);
+      background: rgba(30, 41, 59, 0.82);
       color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -128,12 +129,12 @@
       color: #e0f2fe;
     }
 
-    /* Left Telemetry & Gauges */
+    /* Left Gauges & Vector Readout */
     .left-cluster {
       position: fixed;
-      left: 14px;
-      top: 62px;
-      width: min(295px, calc(100vw - 28px));
+      left: 12px;
+      top: 58px;
+      width: min(290px, calc(100vw - 24px));
       z-index: 15;
       display: flex;
       flex-direction: column;
@@ -152,7 +153,7 @@
     }
 
     .section-title {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
       letter-spacing: 0.65px;
       color: var(--muted);
@@ -191,7 +192,7 @@
     }
 
     .sub-kmh {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
@@ -200,7 +201,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       margin-top: 6px;
       font-variant-numeric: tabular-nums;
     }
@@ -209,12 +210,55 @@
     .lbl-y { color: var(--green); font-weight: 700; }
     .lbl-h { color: var(--blue); font-weight: 700; }
 
-    /* Right Game-Style Cockpit Controls */
+    /* Unit 7 Interactive Math Lab Drawer */
+    .math-lab {
+      position: fixed;
+      left: 12px;
+      bottom: 12px;
+      width: min(350px, calc(100vw - 24px));
+      z-index: 20;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .math-lab.open {
+      display: flex;
+    }
+
+    .func-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .func-tabs button {
+      padding: 5px 4px;
+      font-size: 0.71rem;
+    }
+
+    #funcGraph {
+      width: 100%;
+      height: 110px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .lab-readout {
+      font-size: 0.78rem;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Cockpit Controls */
     .right-cluster {
       position: fixed;
-      right: 14px;
-      bottom: 14px;
-      width: min(340px, calc(100vw - 28px));
+      right: 12px;
+      bottom: 12px;
+      width: min(335px, calc(100vw - 24px));
       z-index: 15;
       display: flex;
       flex-direction: column;
@@ -223,7 +267,7 @@
 
     .cockpit-grid {
       display: grid;
-      grid-template-columns: 92px 1fr;
+      grid-template-columns: 88px 1fr;
       gap: 10px;
       align-items: center;
     }
@@ -232,18 +276,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     #steeringWheel {
-      width: 78px;
-      height: 78px;
+      width: 74px;
+      height: 74px;
       cursor: grab;
       touch-action: none;
     }
 
     .wheel-caption {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--muted);
     }
 
@@ -260,9 +304,9 @@
     }
 
     .pedal-btn {
-      padding: 10px 8px;
+      padding: 9px 7px;
       font-weight: 800;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       border-radius: 10px;
     }
 
@@ -310,20 +354,6 @@
       accent-color: var(--blue);
       cursor: pointer;
     }
-
-    @media (max-width: 860px) {
-      .left-cluster {
-        top: 96px;
-        width: min(230px, 54vw);
-      }
-      .dials-row canvas {
-        width: 70px !important;
-        height: 70px !important;
-      }
-      .right-cluster {
-        width: min(315px, calc(100vw - 28px));
-      }
-    }
   </style>
 </head>
 <body>
@@ -335,8 +365,9 @@
         <span class="dot"></span>
         <span>MAT 154 · 3D Vector Sim</span>
       </div>
-      <button id="timeBtn" type="button" title="Cycle Time of Day">Mode: Sunset</button>
+      <button id="timeBtn" type="button">Mode: Sunset</button>
       <button id="trafficBtn" class="active" type="button">Traffic: ON</button>
+      <button id="labToggleBtn" type="button">Unit 7 Lab</button>
     </div>
 
     <div class="collision-banner" id="collisionBanner">COLLISION — BRAKING &amp; DEFLECTING</div>
@@ -348,7 +379,7 @@
     </div>
   </div>
 
-  <!-- Left Telemetry & Gauges -->
+  <!-- Left Gauges & Vector Readout -->
   <div class="left-cluster">
     <div class="panel">
       <div class="section-title">
@@ -357,13 +388,13 @@
       </div>
       <div class="dials-row">
         <div class="dial-box">
-          <canvas id="speedDial" width="88" height="88"></canvas>
+          <canvas id="speedDial" width="84" height="84"></canvas>
           <span class="dial-label">Speed (‖v‖)</span>
           <span class="dial-val" id="speedDialVal">55 mph</span>
           <span class="sub-kmh" id="kmhVal">88.5 km/h</span>
         </div>
         <div class="dial-box">
-          <canvas id="angleDial" width="88" height="88"></canvas>
+          <canvas id="angleDial" width="84" height="84"></canvas>
           <span class="dial-label">Heading (θ)</span>
           <span class="dial-val" id="angleDialVal" style="color: var(--amber);">90°</span>
           <span class="sub-kmh" id="radVal">1.57 rad</span>
@@ -388,18 +419,44 @@
     </div>
   </div>
 
-  <!-- Right Cockpit Controls & Vector Tuning -->
+  <!-- Collapsible Unit 7 Function & Law of Cosines Lab -->
+  <div class="math-lab panel" id="mathLab">
+    <div class="section-title">
+      <span>Unit 7 Function &amp; Trig Explorer</span>
+      <span id="labStatus" style="color: var(--green);">LIVE</span>
+    </div>
+    <div class="func-tabs">
+      <button class="active" data-func="sin" type="button">sin(θ)</button>
+      <button data-func="cos" type="button">cos(θ)</button>
+      <button data-func="tan" type="button">tan(θ)</button>
+      <button data-func="lawcos" type="button">Law of Cos</button>
+    </div>
+    <canvas id="funcGraph" width="320" height="110"></canvas>
+    <div class="lab-readout">
+      <span id="funcExpr" style="color: var(--amber); font-weight: 700;">f(90°) = sin(90°)</span>
+      <strong id="funcOut">1.000</strong>
+    </div>
+    <div class="slider-group" style="margin-top: 2px;">
+      <div class="slider-top">
+        <span>Side b / Wave Scale (for Law of Cos &amp; Graph)</span>
+        <span id="paramLabel">a=55, b=30</span>
+      </div>
+      <input id="paramSlider" type="range" min="10" max="80" value="30" />
+    </div>
+  </div>
+
+  <!-- Right Cockpit Controls -->
   <div class="right-cluster">
     <div class="panel">
-      <div class="section-title">Cockpit Controls (Drag Wheel or Keys)</div>
+      <div class="section-title">Cockpit (Click Road, Drag Wheel, or Keys)</div>
       <div class="cockpit-grid">
         <div class="wheel-wrap">
-          <canvas id="steeringWheel" width="156" height="156"></canvas>
+          <canvas id="steeringWheel" width="148" height="148"></canvas>
           <span class="wheel-caption">Steer (A/D or ←/→)</span>
         </div>
         <div class="pedals-col">
           <div class="pedal-row">
-            <button class="pedal-btn pedal-gas" id="btnGas" type="button">THROTTLE (W/↑)</button>
+            <button class="pedal-btn pedal-gas" id="btnGas" type="button">GAS (W/↑)</button>
             <button class="pedal-btn pedal-brake" id="btnBrake" type="button">BRAKE (S/↓)</button>
           </div>
           <div class="util-row">
@@ -443,9 +500,9 @@
     const container = document.getElementById("canvas-container");
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x181330);
-    scene.fog = new THREE.FogExp2(0x1c1538, 0.0042);
+    scene.fog = new THREE.FogExp2(0x1c1538, 0.0038);
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 600);
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 650);
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -453,11 +510,11 @@
     container.appendChild(renderer.domElement);
 
     // --- Lighting & Sky ---
-    const hemiLight = new THREE.HemisphereLight(0xfdba74, 0x1e293b, 1.0);
+    const hemiLight = new THREE.HemisphereLight(0xfdba74, 0x1e293b, 1.05);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xffedd5, 1.3);
-    sunLight.position.set(-45, 35, -90);
+    const sunLight = new THREE.DirectionalLight(0xffedd5, 1.35);
+    sunLight.position.set(-45, 38, -90);
     sunLight.castShadow = true;
     scene.add(sunLight);
 
@@ -465,11 +522,15 @@
     skyCanvas.width = 16;
     skyCanvas.height = 256;
     const sctx = skyCanvas.getContext("2d");
-    const skyMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false });
     const skyTex = new THREE.CanvasTexture(skyCanvas);
-    skyMat.map = skyTex;
-    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(360, 24, 24), skyMat);
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(380, 24, 24),
+      new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+    );
     scene.add(skyDome);
+
+    const mtnMat = new THREE.MeshStandardMaterial({ color: 0x5b4669, roughness: 0.9 });
+    const hillMat = new THREE.MeshStandardMaterial({ color: 0xa1623b, roughness: 0.9 });
 
     const timeModes = ["sunset", "day", "night"];
     let timeIndex = 0;
@@ -482,24 +543,30 @@
         g.addColorStop(0.75, "#c2410c");
         g.addColorStop(1.0, "#f59e0b");
         scene.fog.color.setHex(0x1c1538);
-        hemiLight.intensity = 1.0;
-        sunLight.intensity = 1.3;
+        hemiLight.intensity = 1.05;
+        sunLight.intensity = 1.35;
+        mtnMat.color.setHex(0x4c3b5c);
+        hillMat.color.setHex(0x8c4a27);
       } else if (mode === "day") {
-        g.addColorStop(0.0, "#0284c7");
+        g.addColorStop(0.0, "#0369a1");
         g.addColorStop(0.55, "#38bdf8");
         g.addColorStop(0.85, "#bae6fd");
-        g.addColorStop(1.0, "#fef3c7");
-        scene.fog.color.setHex(0x7dd3fc);
-        hemiLight.intensity = 1.35;
-        sunLight.intensity = 1.5;
+        g.addColorStop(1.0, "#fef9c3");
+        scene.fog.color.setHex(0x93c5fd);
+        hemiLight.intensity = 1.45;
+        sunLight.intensity = 1.65;
+        mtnMat.color.setHex(0x64748b);
+        hillMat.color.setHex(0xc28840);
       } else {
-        g.addColorStop(0.0, "#030712");
+        g.addColorStop(0.0, "#020617");
         g.addColorStop(0.5, "#0f172a");
         g.addColorStop(0.85, "#1e1b4b");
         g.addColorStop(1.0, "#312e81");
         scene.fog.color.setHex(0x090d1e);
-        hemiLight.intensity = 0.65;
-        sunLight.intensity = 0.75;
+        hemiLight.intensity = 0.7;
+        sunLight.intensity = 0.8;
+        mtnMat.color.setHex(0x2e2640);
+        hillMat.color.setHex(0x4a3128);
       }
       sctx.fillStyle = g;
       sctx.fillRect(0, 0, 16, 256);
@@ -509,81 +576,84 @@
 
     // --- Highway, Beach/Ocean (Left) & City/Mountains (Right) ---
     const roadWidth = 18;
-    const roadLength = 600;
+    const roadLength = 620;
     const road = new THREE.Mesh(
       new THREE.PlaneGeometry(roadWidth, roadLength),
       new THREE.MeshStandardMaterial({ color: 0x182032, roughness: 0.78, metalness: 0.15 })
     );
     road.rotation.x = -Math.PI / 2;
-    road.position.z = -220;
+    road.position.z = -230;
     road.receiveShadow = true;
     scene.add(road);
 
-    // Sandy Beach & Boardwalk on Left (-X)
     const sand = new THREE.Mesh(
       new THREE.PlaneGeometry(42, roadLength),
       new THREE.MeshStandardMaterial({ color: 0xe7c68a, roughness: 0.92 })
     );
     sand.rotation.x = -Math.PI / 2;
-    sand.position.set(-30, -0.04, -220);
+    sand.position.set(-30, -0.04, -230);
     scene.add(sand);
 
     const boardwalk = new THREE.Mesh(
       new THREE.BoxGeometry(4.5, 0.14, roadLength),
       new THREE.MeshStandardMaterial({ color: 0x855836, roughness: 0.85 })
     );
-    boardwalk.position.set(-12.2, 0.04, -220);
+    boardwalk.position.set(-12.2, 0.04, -230);
     scene.add(boardwalk);
 
-    // Ocean Water
-    const oceanMat = new THREE.MeshStandardMaterial({
-      color: 0x0284c7,
-      roughness: 0.25,
-      metalness: 0.55,
-      transparent: true,
-      opacity: 0.9,
-    });
-    const ocean = new THREE.Mesh(new THREE.PlaneGeometry(340, roadLength), oceanMat);
+    const ocean = new THREE.Mesh(
+      new THREE.PlaneGeometry(340, roadLength),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.25, metalness: 0.55, transparent: true, opacity: 0.9 })
+    );
     ocean.rotation.x = -Math.PI / 2;
-    ocean.position.set(-220, -0.25, -220);
+    ocean.position.set(-220, -0.25, -230);
     scene.add(ocean);
 
-    // City Sidewalk & Ground on Right (+X)
     const cityGround = new THREE.Mesh(
-      new THREE.PlaneGeometry(360, roadLength),
+      new THREE.PlaneGeometry(380, roadLength),
       new THREE.MeshStandardMaterial({ color: 0x262936, roughness: 0.92 })
     );
     cityGround.rotation.x = -Math.PI / 2;
-    cityGround.position.set(189, -0.04, -220);
+    cityGround.position.set(199, -0.04, -230);
     scene.add(cityGround);
 
     const sidewalk = new THREE.Mesh(
       new THREE.BoxGeometry(5.5, 0.16, roadLength),
       new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 })
     );
-    sidewalk.position.set(12.2, 0.05, -220);
+    sidewalk.position.set(12.2, 0.05, -230);
     scene.add(sidewalk);
 
-    // Edge lines & guardrails
     const edgeLineMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
     [-roadWidth / 2 + 0.25, roadWidth / 2 - 0.25].forEach((xEdge) => {
       const line = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, roadLength), edgeLineMat);
-      line.position.set(xEdge, 0.02, -220);
+      line.position.set(xEdge, 0.02, -230);
       scene.add(line);
     });
 
     const railMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.65, roughness: 0.3 });
     [-roadWidth / 2 - 0.35, roadWidth / 2 + 0.35].forEach((xRail) => {
       const rail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.72, roadLength), railMat);
-      rail.position.set(xRail, 0.36, -220);
+      rail.position.set(xRail, 0.36, -230);
       scene.add(rail);
     });
 
-    // Moving Lane Dashes
+    // Clickable Waypoint Marker on Road
+    const waypointMarker = new THREE.Mesh(
+      new THREE.RingGeometry(0.65, 1.05, 24),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide })
+    );
+    waypointMarker.rotation.x = -Math.PI / 2;
+    waypointMarker.position.set(0, 0.05, -18);
+    waypointMarker.visible = false;
+    scene.add(waypointMarker);
+    let targetLaneX = null;
+
+    // Lane Dashes
     const laneDashes = [];
     const dashGeo = new THREE.BoxGeometry(0.22, 0.04, 3.2);
     const dashMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
-    for (let z = 30; z > -410; z -= 12) {
+    for (let z = 30; z > -420; z -= 12) {
       [-3, 3].forEach((laneX) => {
         const dash = new THREE.Mesh(dashGeo, dashMat);
         dash.position.set(laneX, 0.03, z);
@@ -592,17 +662,17 @@
       });
     }
 
-    // Window Texture for Realistic Multi-Story Buildings
+    // Window Texture for Buildings
     const winCanvas = document.createElement("canvas");
     winCanvas.width = 128;
     winCanvas.height = 256;
     const wctx = winCanvas.getContext("2d");
-    wctx.fillStyle = "#161d31";
+    wctx.fillStyle = "#1e293b";
     wctx.fillRect(0, 0, 128, 256);
     for (let row = 8; row < 248; row += 16) {
       for (let col = 8; col < 120; col += 16) {
-        const lit = Math.random() > 0.35;
-        wctx.fillStyle = lit ? (Math.random() > 0.2 ? "#fef08a" : "#7dd3fc") : "#0b0f1c";
+        const lit = Math.random() > 0.32;
+        wctx.fillStyle = lit ? (Math.random() > 0.25 ? "#fef08a" : "#7dd3fc") : "#0f172a";
         wctx.fillRect(col, row, 9, 10);
       }
     }
@@ -611,7 +681,7 @@
     winTex.wrapT = THREE.RepeatWrapping;
     winTex.repeat.set(2, 4);
 
-    // Scrolling Scenery Props (Palms, Beach Umbrellas, Buildings, Mountains)
+    // Scenery Props
     const sceneryProps = [];
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.9 });
     const frondMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.65 });
@@ -636,7 +706,6 @@
     for (let i = 0; i < 16; i++) {
       const zPos = 20 - i * 28;
 
-      // Left: Palm along boardwalk + Beach umbrella on sand
       const palm = makePalm();
       palm.position.set(-14.2, 0, zPos);
       scene.add(palm);
@@ -644,15 +713,9 @@
 
       if (i % 2 === 0) {
         const umbrella = new THREE.Group();
-        const pole = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6),
-          new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
-        );
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
         pole.position.y = 1.2;
-        const canopy = new THREE.Mesh(
-          new THREE.ConeGeometry(1.8, 0.75, 8),
-          new THREE.MeshStandardMaterial({ color: i % 4 === 0 ? 0xf97316 : 0x06b6d4 })
-        );
+        const canopy = new THREE.Mesh(new THREE.ConeGeometry(1.8, 0.75, 8), new THREE.MeshStandardMaterial({ color: i % 4 === 0 ? 0xf97316 : 0x06b6d4 }));
         canopy.position.y = 2.35;
         umbrella.add(pole, canopy);
         umbrella.position.set(-22 - (i % 3) * 4, 0, zPos - 6);
@@ -660,22 +723,22 @@
         sceneryProps.push(umbrella);
       }
 
-      // Right: Detailed multi-story building with windows + rooftop accent
+      if (i % 3 === 0) {
+        const coastalHill = new THREE.Mesh(new THREE.ConeGeometry(26, 12, 6), hillMat);
+        coastalHill.position.set(-48 - (i % 2) * 10, 5.5, zPos - 8);
+        scene.add(coastalHill);
+        sceneryProps.push(coastalHill);
+      }
+
       const bldg = new THREE.Group();
       const bh = 16 + ((i * 9) % 26);
       const bw = 8 + ((i * 3) % 5);
       const bd = 8 + ((i * 5) % 4);
-      const body = new THREE.Mesh(
-        new THREE.BoxGeometry(bw, bh, bd),
-        new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.45, metalness: 0.35 })
-      );
+      const body = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.45, metalness: 0.35 }));
       body.position.y = bh / 2;
       bldg.add(body);
 
-      const roofTrim = new THREE.Mesh(
-        new THREE.BoxGeometry(bw + 0.35, 0.6, bd + 0.35),
-        new THREE.MeshBasicMaterial({ color: neonColors[i % neonColors.length] })
-      );
+      const roofTrim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.35, 0.6, bd + 0.35), new THREE.MeshBasicMaterial({ color: neonColors[i % neonColors.length] }));
       roofTrim.position.y = bh;
       bldg.add(roofTrim);
 
@@ -683,19 +746,15 @@
       scene.add(bldg);
       sceneryProps.push(bldg);
 
-      // Far Right: Mountain peaks
       if (i % 2 === 1) {
-        const mtn = new THREE.Mesh(
-          new THREE.ConeGeometry(34, 24 + (i % 4) * 6, 7),
-          new THREE.MeshStandardMaterial({ color: 0x3b2f4a, roughness: 0.95 })
-        );
-        mtn.position.set(58 + (i % 3) * 14, 11, zPos - 12);
+        const mtn = new THREE.Mesh(new THREE.ConeGeometry(36, 26 + (i % 4) * 6, 7), mtnMat);
+        mtn.position.set(60 + (i % 3) * 14, 12, zPos - 12);
         scene.add(mtn);
         sceneryProps.push(mtn);
       }
     }
 
-    // --- Animated Walking Pedestrians on Boardwalk & City Sidewalk ---
+    // Walking Pedestrians
     const pedestrians = [];
     const shirtColors = [0xf43f5e, 0x38bdf8, 0xfbbf24, 0x34d399, 0xf8fafc, 0xc084fc];
     for (let p = 0; p < 12; p++) {
@@ -721,48 +780,28 @@
       const zPos = 15 - p * 26;
       person.position.set(xPos, 0.1, zPos);
       scene.add(person);
-      pedestrians.push({
-        group: person,
-        leftLeg,
-        rightLeg,
-        walkDir: p % 2 === 0 ? 1 : -1,
-        phase: p * 1.1,
-      });
+      pedestrians.push({ group: person, leftLeg, rightLeg, walkDir: p % 2 === 0 ? 1 : -1, phase: p * 1.1 });
     }
 
-    // --- 3D Car Builder ---
+    // 3D Car Builder
     function createCarMesh(bodyColor, isPlayer = false) {
       const car = new THREE.Group();
-      const chassis = new THREE.Mesh(
-        new THREE.BoxGeometry(2.1, 0.62, 4.4),
-        new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.6, roughness: 0.25 })
-      );
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.62, 4.4), new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.6, roughness: 0.25 }));
       chassis.position.y = 0.58;
       chassis.castShadow = true;
       car.add(chassis);
 
-      const cabin = new THREE.Mesh(
-        new THREE.BoxGeometry(1.75, 0.54, 2.3),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.15 })
-      );
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.54, 2.3), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.15 }));
       cabin.position.set(0, 1.12, -0.15);
       car.add(cabin);
 
-      const roof = new THREE.Mesh(
-        new THREE.BoxGeometry(1.68, 0.08, 2.1),
-        new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.6, roughness: 0.25 })
-      );
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.08, 2.1), new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.6, roughness: 0.25 }));
       roof.position.set(0, 1.41, -0.15);
       car.add(roof);
 
       const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.26, 16);
       const wheelMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.9 });
-      [
-        [-1.05, 0.36, 1.35],
-        [1.05, 0.36, 1.35],
-        [-1.05, 0.36, -1.35],
-        [1.05, 0.36, -1.35],
-      ].forEach(([wx, wy, wz]) => {
+      [[-1.05, 0.36, 1.35], [1.05, 0.36, 1.35], [-1.05, 0.36, -1.35], [1.05, 0.36, -1.35]].forEach(([wx, wy, wz]) => {
         const wheel = new THREE.Mesh(wheelGeo, wheelMat);
         wheel.rotation.z = Math.PI / 2;
         wheel.position.set(wx, wy, wz);
@@ -784,7 +823,6 @@
         glow.position.set(0, 0.45, 0);
         car.add(glow);
       }
-
       return car;
     }
 
@@ -792,57 +830,47 @@
     playerCar.position.set(0, 0, 0);
     scene.add(playerCar);
 
-    // --- 3D Right-Triangle Vector Arrows ---
+    // 3D Vector Arrows
     const arrowGroup = new THREE.Group();
     scene.add(arrowGroup);
-
     const arrowHyp = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0.25, 0), 5, 0x38bdf8, 0.9, 0.55);
     const arrowVx = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0.25, 0), 2, 0xfb7185, 0.75, 0.45);
     const arrowVy = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0.25, 0), 4, 0x34d399, 0.75, 0.45);
     arrowGroup.add(arrowHyp, arrowVx, arrowVy);
 
-    // --- Traffic Cars ---
+    // Traffic Cars
     const trafficColors = [0xf43f5e, 0xfbbf24, 0x34d399, 0xc084fc, 0xe2e8f0, 0xf97316];
     const lanes = [-6, 0, 6];
     const trafficCars = [];
-
     for (let i = 0; i < 9; i++) {
       const lane = lanes[i % lanes.length];
       const zStart = -32 - Math.floor(i / 3) * 60 - (i % 3) * 16;
       const mesh = createCarMesh(trafficColors[i % trafficColors.length], false);
       mesh.position.set(lane, 0, zStart);
       scene.add(mesh);
-      trafficCars.push({
-        mesh,
-        lane,
-        speedMph: 45 + (i % 4) * 7,
-      });
+      trafficCars.push({ mesh, lane, speedMph: 45 + (i % 4) * 7 });
     }
 
-    // --- Dials & Steering Wheel Canvases ---
+    // --- Dials, Steering Wheel & Unit 7 Graph Canvas ---
     const speedDialCanvas = document.getElementById("speedDial");
     const angleDialCanvas = document.getElementById("angleDial");
     const wheelCanvas = document.getElementById("steeringWheel");
+    const graphCanvas = document.getElementById("funcGraph");
     const sdCtx = speedDialCanvas.getContext("2d");
     const adCtx = angleDialCanvas.getContext("2d");
     const whCtx = wheelCanvas.getContext("2d");
+    const gCtx = graphCanvas.getContext("2d");
 
     function drawSpeedDial(mph) {
-      const w = speedDialCanvas.width;
-      const h = speedDialCanvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-      const r = w * 0.39;
+      const w = speedDialCanvas.width, h = speedDialCanvas.height, cx = w / 2, cy = h / 2, r = w * 0.39;
       sdCtx.clearRect(0, 0, w, h);
-
       sdCtx.beginPath();
       sdCtx.arc(cx, cy, r, Math.PI * 0.75, Math.PI * 2.25);
       sdCtx.strokeStyle = "rgba(148, 163, 184, 0.28)";
       sdCtx.lineWidth = 6;
       sdCtx.stroke();
 
-      const frac = Math.max(0, Math.min(mph / 115, 1));
-      const endAngle = Math.PI * 0.75 + frac * Math.PI * 1.5;
+      const endAngle = Math.PI * 0.75 + Math.max(0, Math.min(mph / 115, 1)) * Math.PI * 1.5;
       sdCtx.beginPath();
       sdCtx.arc(cx, cy, r, Math.PI * 0.75, endAngle);
       sdCtx.strokeStyle = "#38bdf8";
@@ -858,13 +886,8 @@
     }
 
     function drawAngleDial(deg) {
-      const w = angleDialCanvas.width;
-      const h = angleDialCanvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-      const r = w * 0.39;
+      const w = angleDialCanvas.width, h = angleDialCanvas.height, cx = w / 2, cy = h / 2, r = w * 0.39;
       adCtx.clearRect(0, 0, w, h);
-
       adCtx.beginPath();
       adCtx.arc(cx, cy, r, 0, Math.PI * 2);
       adCtx.strokeStyle = "rgba(148, 163, 184, 0.28)";
@@ -886,18 +909,11 @@
     }
 
     function drawSteeringWheel(deg) {
-      const w = wheelCanvas.width;
-      const h = wheelCanvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-      const r = w * 0.4;
+      const w = wheelCanvas.width, h = wheelCanvas.height, cx = w / 2, cy = h / 2, r = w * 0.4;
       whCtx.clearRect(0, 0, w, h);
-
       whCtx.save();
       whCtx.translate(cx, cy);
-      // Map heading angle (90° = straight) to wheel rotation
-      const wheelRot = ((90 - deg) * Math.PI) / 180 * 1.4;
-      whCtx.rotate(wheelRot);
+      whCtx.rotate(((90 - deg) * Math.PI) / 180 * 1.4);
 
       whCtx.beginPath();
       whCtx.arc(0, 0, r, 0, Math.PI * 2);
@@ -905,7 +921,6 @@
       whCtx.lineWidth = 11;
       whCtx.stroke();
 
-      // Spokes
       whCtx.strokeStyle = "#94a3b8";
       whCtx.lineWidth = 7;
       whCtx.beginPath();
@@ -915,7 +930,6 @@
       whCtx.lineTo(0, r - 4);
       whCtx.stroke();
 
-      // Center hub & top marker
       whCtx.beginPath();
       whCtx.arc(0, 0, 14, 0, Math.PI * 2);
       whCtx.fillStyle = "#0f172a";
@@ -928,8 +942,130 @@
       whCtx.arc(0, -r, 5, 0, Math.PI * 2);
       whCtx.fillStyle = "#fbbf24";
       whCtx.fill();
-
       whCtx.restore();
+    }
+
+    // --- Unit 7 Function Explorer Logic ---
+    let activeFunc = "sin";
+    const funcExprEl = document.getElementById("funcExpr");
+    const funcOutEl = document.getElementById("funcOut");
+    const paramSlider = document.getElementById("paramSlider");
+    const paramLabel = document.getElementById("paramLabel");
+
+    document.querySelectorAll(".func-tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFunc = btn.dataset.func;
+        document.querySelectorAll(".func-tabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    function renderUnit7Lab(v, deg) {
+      const a = v;
+      const b = Number(paramSlider.value);
+      const rad = (deg * Math.PI) / 180;
+      paramLabel.textContent = `a=${Math.round(a)}, b=${b}`;
+
+      const w = graphCanvas.width;
+      const h = graphCanvas.height;
+      gCtx.clearRect(0, 0, w, h);
+
+      // Center axes
+      const midY = h / 2;
+      gCtx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      gCtx.lineWidth = 1;
+      gCtx.beginPath();
+      gCtx.moveTo(0, midY);
+      gCtx.lineTo(w, midY);
+      gCtx.stroke();
+
+      if (activeFunc === "lawcos") {
+        // Law of cosines: c = sqrt(a^2 + b^2 - 2ab*cos(theta))
+        const cVal = Math.sqrt(Math.max(0, a * a + b * b - 2 * a * b * Math.cos(rad)));
+        funcExprEl.textContent = `c = √(${Math.round(a)}² + ${b}² - 2·${Math.round(a)}·${b}·cos(${Math.round(deg)}°))`;
+        funcOutEl.textContent = `c = ${cVal.toFixed(2)}`;
+
+        // Plot c(theta) from 0° to 180°
+        gCtx.strokeStyle = "#34d399";
+        gCtx.lineWidth = 2;
+        gCtx.beginPath();
+        for (let px = 0; px <= w; px++) {
+          const tDeg = (px / w) * 180;
+          const tRad = (tDeg * Math.PI) / 180;
+          const cSample = Math.sqrt(Math.max(0, a * a + b * b - 2 * a * b * Math.cos(tRad)));
+          const py = h - 14 - Math.min(1, cSample / 160) * (h - 28);
+          if (px === 0) gCtx.moveTo(px, py);
+          else gCtx.lineTo(px, py);
+        }
+        gCtx.stroke();
+
+        const markerX = (Math.max(0, Math.min(180, deg)) / 180) * w;
+        const markerY = h - 14 - Math.min(1, cVal / 160) * (h - 28);
+        gCtx.fillStyle = "#fbbf24";
+        gCtx.beginPath();
+        gCtx.arc(markerX, markerY, 4.5, 0, Math.PI * 2);
+        gCtx.fill();
+        return;
+      }
+
+      // Trig functions over [0°, 180°]
+      let val = 0;
+      if (activeFunc === "sin") {
+        val = Math.sin(rad);
+        funcExprEl.textContent = `f(${Math.round(deg)}°) = sin(${Math.round(deg)}°)`;
+        funcOutEl.textContent = val.toFixed(3);
+      } else if (activeFunc === "cos") {
+        val = Math.cos(rad);
+        funcExprEl.textContent = `g(${Math.round(deg)}°) = cos(${Math.round(deg)}°)`;
+        funcOutEl.textContent = val.toFixed(3);
+      } else {
+        if (Math.abs(Math.cos(rad)) < 0.02) {
+          funcExprEl.textContent = `tan(${Math.round(deg)}°)`;
+          funcOutEl.textContent = "Undefined";
+        } else {
+          val = Math.tan(rad);
+          funcExprEl.textContent = `h(${Math.round(deg)}°) = tan(${Math.round(deg)}°)`;
+          funcOutEl.textContent = val.toFixed(3);
+        }
+      }
+
+      const ampScale = Math.min(36, (b / 80) * 34 + 14);
+      gCtx.strokeStyle = "#38bdf8";
+      gCtx.lineWidth = 2;
+      gCtx.beginPath();
+      let started = false;
+      for (let px = 0; px <= w; px++) {
+        const tDeg = (px / w) * 180;
+        const tRad = (tDeg * Math.PI) / 180;
+        let yVal = 0;
+        if (activeFunc === "sin") yVal = Math.sin(tRad);
+        else if (activeFunc === "cos") yVal = Math.cos(tRad);
+        else {
+          if (Math.abs(Math.cos(tRad)) < 0.04) {
+            started = false;
+            continue;
+          }
+          yVal = Math.max(-2.2, Math.min(2.2, Math.tan(tRad))) * 0.45;
+        }
+        const py = midY - yVal * ampScale;
+        if (!started) {
+          gCtx.moveTo(px, py);
+          started = true;
+        } else {
+          gCtx.lineTo(px, py);
+        }
+      }
+      gCtx.stroke();
+
+      const curX = (Math.max(0, Math.min(180, deg)) / 180) * w;
+      const plotVal = activeFunc === "tan"
+        ? (Math.abs(Math.cos(rad)) < 0.04 ? 0 : Math.max(-2.2, Math.min(2.2, Math.tan(rad))) * 0.45)
+        : val;
+      const curY = midY - plotVal * ampScale;
+      gCtx.fillStyle = "#fbbf24";
+      gCtx.beginPath();
+      gCtx.arc(curX, curY, 4.5, 0, Math.PI * 2);
+      gCtx.fill();
     }
 
     // --- UI & Controls ---
@@ -946,6 +1082,13 @@
     const radVal = document.getElementById("radVal");
     const collisionBanner = document.getElementById("collisionBanner");
     const cruiseTag = document.getElementById("cruiseTag");
+    const mathLab = document.getElementById("mathLab");
+    const labToggleBtn = document.getElementById("labToggleBtn");
+
+    labToggleBtn.addEventListener("click", () => {
+      mathLab.classList.toggle("open");
+      labToggleBtn.classList.toggle("active", mathLab.classList.contains("open"));
+    });
 
     let camMode = "chase";
     const camButtons = {
@@ -989,10 +1132,14 @@
     });
 
     document.getElementById("btnCenter").addEventListener("click", () => {
+      targetLaneX = null;
+      waypointMarker.visible = false;
       angleSlider.value = 90;
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
+      targetLaneX = null;
+      waypointMarker.visible = false;
       speedSlider.value = 55;
       angleSlider.value = 90;
       playerCar.position.set(0, 0, 0);
@@ -1003,9 +1150,30 @@
 
     document.querySelectorAll(".presets button").forEach((btn) => {
       btn.addEventListener("click", () => {
+        targetLaneX = null;
+        waypointMarker.visible = false;
         speedSlider.value = btn.dataset.speed;
         angleSlider.value = btn.dataset.angle;
       });
+    });
+
+    // Click on road to set a steering target lane
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObject(road);
+      if (hits.length > 0) {
+        const hitX = Math.max(-7.2, Math.min(7.2, hits[0].point.x));
+        const hitZ = Math.max(-80, Math.min(-6, hits[0].point.z));
+        targetLaneX = hitX;
+        waypointMarker.position.set(hitX, 0.05, hitZ);
+        waypointMarker.visible = true;
+      }
     });
 
     const holdState = { gas: false, brake: false };
@@ -1020,26 +1188,30 @@
     bindHoldButton("btnGas", "gas");
     bindHoldButton("btnBrake", "brake");
 
-    // Dragging the steering wheel directly adjusts heading angle θ
     let draggingWheel = false;
     wheelCanvas.addEventListener("pointerdown", (e) => {
       draggingWheel = true;
+      targetLaneX = null;
+      waypointMarker.visible = false;
       wheelCanvas.setPointerCapture(e.pointerId);
     });
     wheelCanvas.addEventListener("pointermove", (e) => {
       if (!draggingWheel) return;
       const rect = wheelCanvas.getBoundingClientRect();
       const dx = e.clientX - (rect.left + rect.width / 2);
-      const dy = e.clientY - (rect.top + rect.height / 2);
-      // Map horizontal offset to steering angle around 90°
       const norm = Math.max(-1, Math.min(1, dx / (rect.width * 0.42)));
-      const deg = Math.round(90 - norm * 45);
-      angleSlider.value = Math.max(40, Math.min(140, deg));
+      angleSlider.value = Math.max(40, Math.min(140, Math.round(90 - norm * 45)));
     });
     wheelCanvas.addEventListener("pointerup", () => { draggingWheel = false; });
 
     const keys = {};
-    window.addEventListener("keydown", (e) => { keys[e.key] = true; });
+    window.addEventListener("keydown", (e) => {
+      keys[e.key] = true;
+      if (["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(e.key)) {
+        targetLaneX = null;
+        waypointMarker.visible = false;
+      }
+    });
     window.addEventListener("keyup", (e) => { keys[e.key] = false; });
 
     window.addEventListener("resize", () => {
@@ -1048,7 +1220,7 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // --- Main Loop ---
+    // --- Main Simulation Loop ---
     let lastTime = performance.now();
     let collisionCooldown = 0;
 
@@ -1075,15 +1247,22 @@
         btnCruise.classList.remove("active");
         cruiseTag.textContent = "CRUISE OFF";
         v = Math.max(0, v - 56 * dt);
-      } else if (!cruiseOn) {
-        // Gentle natural coasting when not holding gas/brake or using slider
-        if (Math.abs(v - Number(speedSlider.value)) < 0.01) {
-          // Keep slider value steady
-        }
       }
 
-      if (leftHeld) deg = Math.min(140, deg + 55 * dt);
-      if (rightHeld) deg = Math.max(40, deg - 55 * dt);
+      if (targetLaneX !== null) {
+        const diffX = targetLaneX - playerCar.position.x;
+        if (Math.abs(diffX) < 0.25) {
+          targetLaneX = null;
+          waypointMarker.visible = false;
+          deg = 90;
+        } else {
+          // Positive diffX = right => angle < 90°; Negative diffX = left => angle > 90°
+          deg = Math.max(55, Math.min(125, Math.round(90 - Math.max(-1, Math.min(1, diffX * 0.35)) * 28)));
+        }
+      } else {
+        if (leftHeld) deg = Math.min(140, deg + 55 * dt);
+        if (rightHeld) deg = Math.max(40, deg - 55 * dt);
+      }
 
       speedSlider.value = Math.round(v);
       angleSlider.value = Math.round(deg);
@@ -1106,18 +1285,17 @@
       drawSpeedDial(v);
       drawAngleDial(deg);
       drawSteeringWheel(deg);
+      renderUnit7Lab(v, deg);
 
-      // Lateral movement from vx
       playerCar.position.x += (vx / 14) * dt;
       const maxRoadX = roadWidth / 2 - 1.45;
       playerCar.position.x = Math.max(-maxRoadX, Math.min(maxRoadX, playerCar.position.x));
       playerCar.rotation.y = ((90 - deg) * Math.PI) / 180 * 0.65;
 
-      // Scroll road, scenery & ocean waves by vy
       const forwardSpeed = vy * 0.55;
       laneDashes.forEach((dash) => {
         dash.position.z += forwardSpeed * dt;
-        if (dash.position.z > 34) dash.position.z -= 440;
+        if (dash.position.z > 34) dash.position.z -= 450;
       });
 
       sceneryProps.forEach((prop) => {
@@ -1127,7 +1305,6 @@
 
       ocean.position.y = -0.25 + Math.sin(now * 0.0025) * 0.08;
 
-      // Animate walking pedestrians along boardwalk and city sidewalk
       pedestrians.forEach((p) => {
         p.group.position.z += (forwardSpeed + p.walkDir * 1.4) * dt;
         if (p.group.position.z > 35) p.group.position.z = -310;
@@ -1137,7 +1314,6 @@
         p.rightLeg.rotation.x = -swing;
       });
 
-      // Traffic & collision check
       let hitThisFrame = false;
       if (trafficEnabled) {
         trafficCars.forEach((tc) => {
@@ -1177,7 +1353,7 @@
       }
       collisionBanner.classList.toggle("active", collisionCooldown > 0);
 
-      // 3D Right-Triangle Vector Arrows
+      // 3D Vector Arrows
       const scale = 0.085;
       const startPos = new THREE.Vector3(playerCar.position.x, 0.25, -2.4);
       const endPos = new THREE.Vector3(startPos.x + vx * scale, 0.25, startPos.z - vy * scale);
@@ -1206,7 +1382,6 @@
         arrowVy.setLength(vyLen, 0.6, 0.35);
       }
 
-      // Cameras
       if (camMode === "chase") {
         camera.position.lerp(new THREE.Vector3(playerCar.position.x * 0.55, 5.2, 10.5), 0.1);
         camera.lookAt(playerCar.position.x * 0.7, 1.3, -15);
