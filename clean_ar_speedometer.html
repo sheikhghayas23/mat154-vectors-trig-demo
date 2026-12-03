@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Clean AR Speedometer HUD — MAT 154</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: rgba(11, 18, 32, 0.86);
+      --border: rgba(125, 211, 252, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 45%, #111c30 0%, #070b12 75%);
+    }
+
+    .stage.grid-active::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hud-layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      transition: transform 0.25s ease;
+    }
+
+    .hud-layer.mirrored {
+      transform: scaleX(-1);
+    }
+
+    video#cameraFeed {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      background: #000;
+    }
+
+    video#cameraFeed.active {
+      display: block;
+    }
+
+    canvas#hudCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .top-group {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+
+    .readout-card {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      z-index: 15;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      backdrop-filter: blur(12px);
+      min-width: 235px;
+      max-width: calc(100vw - 28px);
+    }
+
+    .speed-big {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .speed-val {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .speed-unit {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .math-lines {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .math-lines span.muted {
+      color: var(--muted);
+    }
+
+    .math-lines span.hi {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 25;
+      width: min(320px, calc(100vw - 28px));
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer.open {
+      display: flex;
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .presets button {
+      padding: 7px 6px;
+      font-size: 0.76rem;
+    }
+
+    .status-note {
+      font-size: 0.76rem;
+      color: var(--warn);
+      min-height: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage grid-active" id="stage">
+    <div class="hud-layer" id="hudLayer">
+      <video id="cameraFeed" autoplay playsinline muted></video>
+      <canvas id="hudCanvas"></canvas>
+
+      <div class="readout-card">
+        <div class="speed-big">
+          <span class="speed-val" id="speedReadout">35</span>
+          <span class="speed-unit">mph</span>
+          <span style="margin-left:auto; font-size:0.85rem; color:var(--muted);" id="angleReadout">45°</span>
+        </div>
+        <div class="math-lines">
+          <div><span class="muted">v<sub>x</sub> = v·cos(θ):</span> <span class="hi" id="vxReadout">24.75 mph</span></div>
+          <div><span class="muted">v<sub>y</sub> = v·sin(θ):</span> <span class="hi" id="vyReadout">24.75 mph</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-bar">
+      <div class="top-group">
+        <button class="primary" id="camBtn" type="button">Start Camera</button>
+        <button id="mirrorBtn" type="button">Mirror HUD</button>
+      </div>
+      <div class="top-group">
+        <button id="drawerBtn" type="button">Controls</button>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer">
+      <div class="presets">
+        <button type="button" data-speed="35" data-angle="45">City Cruise</button>
+        <button type="button" data-speed="65" data-angle="90">Highway</button>
+        <button type="button" data-speed="28" data-angle="315">Sharp Turn</button>
+      </div>
+
+      <div class="control-row">
+        <div class="control-label">
+          <span>Speed (Magnitude)</span>
+          <span id="speedSliderVal">35 mph</span>
+        </div>
+        <input id="speedSlider" type="range" min="0" max="120" value="35" />
+      </div>
+
+      <div class="control-row">
+        <div class="control-label">
+          <span>Heading Angle (θ)</span>
+          <span id="angleSliderVal">45°</span>
+        </div>
+        <input id="angleSlider" type="range" min="0" max="360" value="45" />
+      </div>
+
+      <div class="status-note" id="statusNote"></div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const hudLayer = document.getElementById("hudLayer");
+    const video = document.getElementById("cameraFeed");
+    const canvas = document.getElementById("hudCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const camBtn = document.getElementById("camBtn");
+    const mirrorBtn = document.getElementById("mirrorBtn");
+    const drawerBtn = document.getElementById("drawerBtn");
+    const drawer = document.getElementById("drawer");
+
+    const speedSlider = document.getElementById("speedSlider");
+    const angleSlider = document.getElementById("angleSlider");
+    const speedSliderVal = document.getElementById("speedSliderVal");
+    const angleSliderVal = document.getElementById("angleSliderVal");
+    const speedReadout = document.getElementById("speedReadout");
+    const angleReadout = document.getElementById("angleReadout");
+    const vxReadout = document.getElementById("vxReadout");
+    const vyReadout = document.getElementById("vyReadout");
+    const statusNote = document.getElementById("statusNote");
+
+    let stream = null;
+    let mirrored = false;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawHud();
+    }
+
+    function updateReadouts() {
+      const v = Number(speedSlider.value);
+      const deg = Number(angleSlider.value) % 360;
+      const rad = (deg * Math.PI) / 180;
+      const vx = v * Math.cos(rad);
+      const vy = v * Math.sin(rad);
+
+      speedSliderVal.textContent = `${v} mph`;
+      angleSliderVal.textContent = `${deg}°`;
+      speedReadout.textContent = `${v}`;
+      angleReadout.textContent = `${deg}°`;
+      vxReadout.textContent = `${vx.toFixed(2)} mph`;
+      vyReadout.textContent = `${vy.toFixed(2)} mph`;
+
+      drawHud();
+    }
+
+    function drawHud() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h * 0.44;
+      const radius = Math.min(w, h) * 0.24;
+
+      const v = Number(speedSlider.value);
+      const deg = Number(angleSlider.value) % 360;
+      const rad = (deg * Math.PI) / 180;
+
+      // Gauge circle
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Vector endpoint inside gauge
+      const scale = Math.min(v / 120, 1);
+      const tipX = cx + Math.cos(rad) * radius * scale;
+      const tipY = cy - Math.sin(rad) * radius * scale;
+
+      // Right-triangle legs (vx horizontal, vy vertical)
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(tipX, cy);
+      ctx.lineTo(tipX, tipY);
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.85)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Main vector arrow
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(tipX, tipY);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fill();
+    }
+
+    async function toggleCamera() {
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+        stream = null;
+        video.srcObject = null;
+        video.classList.remove("active");
+        stage.classList.add("grid-active");
+        camBtn.textContent = "Start Camera";
+        statusNote.textContent = "";
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusNote.textContent = "Camera unavailable in this browser; using HUD view.";
+        return;
+      }
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false,
+        });
+        video.srcObject = stream;
+        video.classList.add("active");
+        stage.classList.remove("grid-active");
+        drawer.classList.remove("open");
+        camBtn.textContent = "Stop Camera";
+        statusNote.textContent = "";
+      } catch (err) {
+        statusNote.textContent = "Camera blocked or unavailable; clean HUD view active.";
+      }
+    }
+
+    camBtn.addEventListener("click", toggleCamera);
+
+    mirrorBtn.addEventListener("click", () => {
+      mirrored = !mirrored;
+      hudLayer.classList.toggle("mirrored", mirrored);
+    });
+
+    drawerBtn.addEventListener("click", () => {
+      drawer.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".presets button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        speedSlider.value = btn.dataset.speed;
+        angleSlider.value = btn.dataset.angle;
+        updateReadouts();
+      });
+    });
+
+    speedSlider.addEventListener("input", updateReadouts);
+    angleSlider.addEventListener("input", updateReadouts);
+    window.addEventListener("resize", resizeCanvas);
+
+    resizeCanvas();
+    updateReadouts();
+  </script>
+</body>
+</html>
