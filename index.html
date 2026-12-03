@@ -14,7 +14,6 @@
       --green: #34d399;
       --amber: #fbbf24;
       --rose: #fb7185;
-      --purple: #c084fc;
     }
 
     * {
@@ -41,7 +40,6 @@
       height: 100%;
     }
 
-    /* Top Bar - Fixed spacing so no button clips */
     .top-bar {
       position: fixed;
       top: 10px;
@@ -50,32 +48,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       z-index: 25;
       pointer-events: none;
-      flex-wrap: wrap;
     }
 
     .top-group {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
       pointer-events: auto;
       background: var(--panel);
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 12px;
-      flex-wrap: wrap;
     }
 
     .badge {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 3px 4px;
+      gap: 6px;
+      padding: 2px 4px;
     }
 
     .dot {
@@ -93,7 +89,7 @@
       color: #fff;
       padding: 6px 12px;
       border-radius: 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       opacity: 0;
       transform: translateY(-6px);
@@ -110,8 +106,8 @@
       color: var(--text);
       border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.75rem;
+      padding: 6px 9px;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -129,12 +125,11 @@
       color: #e0f2fe;
     }
 
-    /* Left Gauges & Vector Readout */
     .left-cluster {
       position: fixed;
       left: 12px;
-      top: 58px;
-      width: min(290px, calc(100vw - 24px));
+      top: 56px;
+      width: min(286px, calc(100vw - 24px));
       z-index: 15;
       display: flex;
       flex-direction: column;
@@ -210,12 +205,11 @@
     .lbl-y { color: var(--green); font-weight: 700; }
     .lbl-h { color: var(--blue); font-weight: 700; }
 
-    /* Unit 7 Interactive Math Lab Drawer */
     .math-lab {
       position: fixed;
       left: 12px;
       bottom: 12px;
-      width: min(350px, calc(100vw - 24px));
+      width: min(340px, calc(100vw - 24px));
       z-index: 20;
       display: none;
       flex-direction: column;
@@ -239,87 +233,75 @@
 
     #funcGraph {
       width: 100%;
-      height: 110px;
+      height: 105px;
       border-radius: 10px;
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.2);
     }
 
     .lab-readout {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text);
       display: flex;
       justify-content: space-between;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Right Cockpit Controls */
     .right-cluster {
       position: fixed;
       right: 12px;
       bottom: 12px;
-      width: min(335px, calc(100vw - 24px));
+      width: min(340px, calc(100vw - 24px));
       z-index: 15;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .cockpit-grid {
+    .dpad-layout {
       display: grid;
-      grid-template-columns: 88px 1fr;
+      grid-template-columns: 128px 1fr;
       gap: 10px;
       align-items: center;
     }
 
-    .wheel-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-
-    #steeringWheel {
-      width: 74px;
-      height: 74px;
-      cursor: grab;
-      touch-action: none;
-    }
-
-    .wheel-caption {
-      font-size: 0.65rem;
-      color: var(--muted);
-    }
-
-    .pedals-col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .pedal-row {
+    .arrow-pad {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 40px);
+      grid-template-rows: repeat(2, 38px);
+      gap: 4px;
+      justify-content: center;
+      align-items: center;
     }
 
-    .pedal-btn {
-      padding: 9px 7px;
+    .arrow-btn {
+      width: 40px;
+      height: 38px;
+      padding: 0;
+      font-size: 0.92rem;
       font-weight: 800;
-      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 10px;
     }
 
-    .pedal-gas.pressed {
+    .arrow-btn.gas-btn.pressed {
       background: rgba(52, 211, 153, 0.32);
       border-color: var(--green);
       color: #d1fae5;
     }
 
-    .pedal-brake.pressed {
+    .arrow-btn.brake-btn.pressed {
       background: rgba(251, 113, 133, 0.32);
       border-color: var(--rose);
       color: #ffe4e6;
+    }
+
+    .side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .util-row {
@@ -423,7 +405,7 @@
   <div class="math-lab panel" id="mathLab">
     <div class="section-title">
       <span>Unit 7 Function &amp; Trig Explorer</span>
-      <span id="labStatus" style="color: var(--green);">LIVE</span>
+      <span style="color: var(--green);">LIVE</span>
     </div>
     <div class="func-tabs">
       <button class="active" data-func="sin" type="button">sin(θ)</button>
@@ -431,38 +413,43 @@
       <button data-func="tan" type="button">tan(θ)</button>
       <button data-func="lawcos" type="button">Law of Cos</button>
     </div>
-    <canvas id="funcGraph" width="320" height="110"></canvas>
+    <canvas id="funcGraph" width="310" height="105"></canvas>
     <div class="lab-readout">
       <span id="funcExpr" style="color: var(--amber); font-weight: 700;">f(90°) = sin(90°)</span>
       <strong id="funcOut">1.000</strong>
     </div>
     <div class="slider-group" style="margin-top: 2px;">
       <div class="slider-top">
-        <span>Side b / Wave Scale (for Law of Cos &amp; Graph)</span>
+        <span>Side b / Wave Scale</span>
         <span id="paramLabel">a=55, b=30</span>
       </div>
       <input id="paramSlider" type="range" min="10" max="80" value="30" />
     </div>
   </div>
 
-  <!-- Right Cockpit Controls -->
+  <!-- Right Arrow Pad & Vector Controls -->
   <div class="right-cluster">
     <div class="panel">
-      <div class="section-title">Cockpit (Click Road, Drag Wheel, or Keys)</div>
-      <div class="cockpit-grid">
-        <div class="wheel-wrap">
-          <canvas id="steeringWheel" width="148" height="148"></canvas>
-          <span class="wheel-caption">Steer (A/D or ←/→)</span>
+      <div class="section-title">Arrow Controls (Hold or Arrow Keys)</div>
+      <div class="dpad-layout">
+        <div class="arrow-pad">
+          <div></div>
+          <button class="arrow-btn gas-btn" id="btnUp" type="button" title="Accelerate">↑</button>
+          <div></div>
+          <button class="arrow-btn" id="btnLeft" type="button" title="Steer Left (Angle θ ↑)">←</button>
+          <button class="arrow-btn brake-btn" id="btnDown" type="button" title="Brake">↓</button>
+          <button class="arrow-btn" id="btnRight" type="button" title="Steer Right (Angle θ ↓)">→</button>
         </div>
-        <div class="pedals-col">
-          <div class="pedal-row">
-            <button class="pedal-btn pedal-gas" id="btnGas" type="button">GAS (W/↑)</button>
-            <button class="pedal-btn pedal-brake" id="btnBrake" type="button">BRAKE (S/↓)</button>
-          </div>
+
+        <div class="side-actions">
           <div class="util-row">
             <button id="btnCruise" type="button">Cruise</button>
             <button id="btnCenter" type="button">θ = 90°</button>
             <button id="btnReset" type="button">Reset</button>
+          </div>
+          <div style="font-size: 0.7rem; color: var(--muted); line-height: 1.35;">
+            <strong>↑ / ↓</strong> changes speed (‖v‖)<br />
+            <strong>← / →</strong> changes angle (θ)
           </div>
         </div>
       </div>
@@ -496,7 +483,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    // --- Scene, Camera, Renderer ---
     const container = document.getElementById("canvas-container");
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x181330);
@@ -509,7 +495,6 @@
     renderer.shadowMap.enabled = true;
     container.appendChild(renderer.domElement);
 
-    // --- Lighting & Sky ---
     const hemiLight = new THREE.HemisphereLight(0xfdba74, 0x1e293b, 1.05);
     scene.add(hemiLight);
 
@@ -574,7 +559,6 @@
     }
     applyTimeMode("sunset");
 
-    // --- Highway, Beach/Ocean (Left) & City/Mountains (Right) ---
     const roadWidth = 18;
     const roadLength = 620;
     const road = new THREE.Mesh(
@@ -638,18 +622,6 @@
       scene.add(rail);
     });
 
-    // Clickable Waypoint Marker on Road
-    const waypointMarker = new THREE.Mesh(
-      new THREE.RingGeometry(0.65, 1.05, 24),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide })
-    );
-    waypointMarker.rotation.x = -Math.PI / 2;
-    waypointMarker.position.set(0, 0.05, -18);
-    waypointMarker.visible = false;
-    scene.add(waypointMarker);
-    let targetLaneX = null;
-
-    // Lane Dashes
     const laneDashes = [];
     const dashGeo = new THREE.BoxGeometry(0.22, 0.04, 3.2);
     const dashMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
@@ -662,7 +634,6 @@
       });
     }
 
-    // Window Texture for Buildings
     const winCanvas = document.createElement("canvas");
     winCanvas.width = 128;
     winCanvas.height = 256;
@@ -681,7 +652,6 @@
     winTex.wrapT = THREE.RepeatWrapping;
     winTex.repeat.set(2, 4);
 
-    // Scenery Props
     const sceneryProps = [];
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.9 });
     const frondMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.65 });
@@ -754,7 +724,6 @@
       }
     }
 
-    // Walking Pedestrians
     const pedestrians = [];
     const shirtColors = [0xf43f5e, 0x38bdf8, 0xfbbf24, 0x34d399, 0xf8fafc, 0xc084fc];
     for (let p = 0; p < 12; p++) {
@@ -783,7 +752,6 @@
       pedestrians.push({ group: person, leftLeg, rightLeg, walkDir: p % 2 === 0 ? 1 : -1, phase: p * 1.1 });
     }
 
-    // 3D Car Builder
     function createCarMesh(bodyColor, isPlayer = false) {
       const car = new THREE.Group();
       const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.62, 4.4), new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.6, roughness: 0.25 }));
@@ -830,7 +798,6 @@
     playerCar.position.set(0, 0, 0);
     scene.add(playerCar);
 
-    // 3D Vector Arrows
     const arrowGroup = new THREE.Group();
     scene.add(arrowGroup);
     const arrowHyp = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0.25, 0), 5, 0x38bdf8, 0.9, 0.55);
@@ -838,7 +805,6 @@
     const arrowVy = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0.25, 0), 4, 0x34d399, 0.75, 0.45);
     arrowGroup.add(arrowHyp, arrowVx, arrowVy);
 
-    // Traffic Cars
     const trafficColors = [0xf43f5e, 0xfbbf24, 0x34d399, 0xc084fc, 0xe2e8f0, 0xf97316];
     const lanes = [-6, 0, 6];
     const trafficCars = [];
@@ -851,14 +817,11 @@
       trafficCars.push({ mesh, lane, speedMph: 45 + (i % 4) * 7 });
     }
 
-    // --- Dials, Steering Wheel & Unit 7 Graph Canvas ---
     const speedDialCanvas = document.getElementById("speedDial");
     const angleDialCanvas = document.getElementById("angleDial");
-    const wheelCanvas = document.getElementById("steeringWheel");
     const graphCanvas = document.getElementById("funcGraph");
     const sdCtx = speedDialCanvas.getContext("2d");
     const adCtx = angleDialCanvas.getContext("2d");
-    const whCtx = wheelCanvas.getContext("2d");
     const gCtx = graphCanvas.getContext("2d");
 
     function drawSpeedDial(mph) {
@@ -908,44 +871,6 @@
       adCtx.fill();
     }
 
-    function drawSteeringWheel(deg) {
-      const w = wheelCanvas.width, h = wheelCanvas.height, cx = w / 2, cy = h / 2, r = w * 0.4;
-      whCtx.clearRect(0, 0, w, h);
-      whCtx.save();
-      whCtx.translate(cx, cy);
-      whCtx.rotate(((90 - deg) * Math.PI) / 180 * 1.4);
-
-      whCtx.beginPath();
-      whCtx.arc(0, 0, r, 0, Math.PI * 2);
-      whCtx.strokeStyle = "#38bdf8";
-      whCtx.lineWidth = 11;
-      whCtx.stroke();
-
-      whCtx.strokeStyle = "#94a3b8";
-      whCtx.lineWidth = 7;
-      whCtx.beginPath();
-      whCtx.moveTo(-r + 4, 0);
-      whCtx.lineTo(r - 4, 0);
-      whCtx.moveTo(0, 0);
-      whCtx.lineTo(0, r - 4);
-      whCtx.stroke();
-
-      whCtx.beginPath();
-      whCtx.arc(0, 0, 14, 0, Math.PI * 2);
-      whCtx.fillStyle = "#0f172a";
-      whCtx.fill();
-      whCtx.strokeStyle = "#38bdf8";
-      whCtx.lineWidth = 3;
-      whCtx.stroke();
-
-      whCtx.beginPath();
-      whCtx.arc(0, -r, 5, 0, Math.PI * 2);
-      whCtx.fillStyle = "#fbbf24";
-      whCtx.fill();
-      whCtx.restore();
-    }
-
-    // --- Unit 7 Function Explorer Logic ---
     let activeFunc = "sin";
     const funcExprEl = document.getElementById("funcExpr");
     const funcOutEl = document.getElementById("funcOut");
@@ -970,7 +895,6 @@
       const h = graphCanvas.height;
       gCtx.clearRect(0, 0, w, h);
 
-      // Center axes
       const midY = h / 2;
       gCtx.strokeStyle = "rgba(148, 163, 184, 0.25)";
       gCtx.lineWidth = 1;
@@ -980,12 +904,10 @@
       gCtx.stroke();
 
       if (activeFunc === "lawcos") {
-        // Law of cosines: c = sqrt(a^2 + b^2 - 2ab*cos(theta))
         const cVal = Math.sqrt(Math.max(0, a * a + b * b - 2 * a * b * Math.cos(rad)));
         funcExprEl.textContent = `c = √(${Math.round(a)}² + ${b}² - 2·${Math.round(a)}·${b}·cos(${Math.round(deg)}°))`;
         funcOutEl.textContent = `c = ${cVal.toFixed(2)}`;
 
-        // Plot c(theta) from 0° to 180°
         gCtx.strokeStyle = "#34d399";
         gCtx.lineWidth = 2;
         gCtx.beginPath();
@@ -1008,7 +930,6 @@
         return;
       }
 
-      // Trig functions over [0°, 180°]
       let val = 0;
       if (activeFunc === "sin") {
         val = Math.sin(rad);
@@ -1029,7 +950,7 @@
         }
       }
 
-      const ampScale = Math.min(36, (b / 80) * 34 + 14);
+      const ampScale = Math.min(34, (b / 80) * 32 + 14);
       gCtx.strokeStyle = "#38bdf8";
       gCtx.lineWidth = 2;
       gCtx.beginPath();
@@ -1068,7 +989,6 @@
       gCtx.fill();
     }
 
-    // --- UI & Controls ---
     const speedSlider = document.getElementById("speedSlider");
     const angleSlider = document.getElementById("angleSlider");
     const vxText = document.getElementById("vxText");
@@ -1132,14 +1052,10 @@
     });
 
     document.getElementById("btnCenter").addEventListener("click", () => {
-      targetLaneX = null;
-      waypointMarker.visible = false;
       angleSlider.value = 90;
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
-      targetLaneX = null;
-      waypointMarker.visible = false;
       speedSlider.value = 55;
       angleSlider.value = 90;
       playerCar.position.set(0, 0, 0);
@@ -1150,34 +1066,13 @@
 
     document.querySelectorAll(".presets button").forEach((btn) => {
       btn.addEventListener("click", () => {
-        targetLaneX = null;
-        waypointMarker.visible = false;
         speedSlider.value = btn.dataset.speed;
         angleSlider.value = btn.dataset.angle;
       });
     });
 
-    // Click on road to set a steering target lane
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    renderer.domElement.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObject(road);
-      if (hits.length > 0) {
-        const hitX = Math.max(-7.2, Math.min(7.2, hits[0].point.x));
-        const hitZ = Math.max(-80, Math.min(-6, hits[0].point.z));
-        targetLaneX = hitX;
-        waypointMarker.position.set(hitX, 0.05, hitZ);
-        waypointMarker.visible = true;
-      }
-    });
-
-    const holdState = { gas: false, brake: false };
-    function bindHoldButton(id, prop) {
+    const holdState = { up: false, down: false, left: false, right: false };
+    function bindArrowButton(id, prop) {
       const el = document.getElementById(id);
       const start = (e) => { e.preventDefault(); holdState[prop] = true; el.classList.add("pressed"); };
       const stop = () => { holdState[prop] = false; el.classList.remove("pressed"); };
@@ -1185,33 +1080,13 @@
       el.addEventListener("touchstart", start, { passive: false });
       ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach((ev) => el.addEventListener(ev, stop));
     }
-    bindHoldButton("btnGas", "gas");
-    bindHoldButton("btnBrake", "brake");
-
-    let draggingWheel = false;
-    wheelCanvas.addEventListener("pointerdown", (e) => {
-      draggingWheel = true;
-      targetLaneX = null;
-      waypointMarker.visible = false;
-      wheelCanvas.setPointerCapture(e.pointerId);
-    });
-    wheelCanvas.addEventListener("pointermove", (e) => {
-      if (!draggingWheel) return;
-      const rect = wheelCanvas.getBoundingClientRect();
-      const dx = e.clientX - (rect.left + rect.width / 2);
-      const norm = Math.max(-1, Math.min(1, dx / (rect.width * 0.42)));
-      angleSlider.value = Math.max(40, Math.min(140, Math.round(90 - norm * 45)));
-    });
-    wheelCanvas.addEventListener("pointerup", () => { draggingWheel = false; });
+    bindArrowButton("btnUp", "up");
+    bindArrowButton("btnDown", "down");
+    bindArrowButton("btnLeft", "left");
+    bindArrowButton("btnRight", "right");
 
     const keys = {};
-    window.addEventListener("keydown", (e) => {
-      keys[e.key] = true;
-      if (["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(e.key)) {
-        targetLaneX = null;
-        waypointMarker.visible = false;
-      }
-    });
+    window.addEventListener("keydown", (e) => { keys[e.key] = true; });
     window.addEventListener("keyup", (e) => { keys[e.key] = false; });
 
     window.addEventListener("resize", () => {
@@ -1220,7 +1095,6 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // --- Main Simulation Loop ---
     let lastTime = performance.now();
     let collisionCooldown = 0;
 
@@ -1232,37 +1106,25 @@
       let v = Number(speedSlider.value);
       let deg = Number(angleSlider.value);
 
-      const gasHeld = holdState.gas || keys["ArrowUp"] || keys["w"] || keys["W"];
-      const brakeHeld = holdState.brake || keys["ArrowDown"] || keys["s"] || keys["S"];
-      const leftHeld = keys["ArrowLeft"] || keys["a"] || keys["A"];
-      const rightHeld = keys["ArrowRight"] || keys["d"] || keys["D"];
+      const upHeld = holdState.up || keys["ArrowUp"] || keys["w"] || keys["W"];
+      const downHeld = holdState.down || keys["ArrowDown"] || keys["s"] || keys["S"];
+      const leftHeld = holdState.left || keys["ArrowLeft"] || keys["a"] || keys["A"];
+      const rightHeld = holdState.right || keys["ArrowRight"] || keys["d"] || keys["D"];
 
-      if (gasHeld) {
+      if (upHeld) {
         cruiseOn = false;
         btnCruise.classList.remove("active");
         cruiseTag.textContent = "CRUISE OFF";
         v = Math.min(115, v + 44 * dt);
-      } else if (brakeHeld) {
+      } else if (downHeld) {
         cruiseOn = false;
         btnCruise.classList.remove("active");
         cruiseTag.textContent = "CRUISE OFF";
         v = Math.max(0, v - 56 * dt);
       }
 
-      if (targetLaneX !== null) {
-        const diffX = targetLaneX - playerCar.position.x;
-        if (Math.abs(diffX) < 0.25) {
-          targetLaneX = null;
-          waypointMarker.visible = false;
-          deg = 90;
-        } else {
-          // Positive diffX = right => angle < 90°; Negative diffX = left => angle > 90°
-          deg = Math.max(55, Math.min(125, Math.round(90 - Math.max(-1, Math.min(1, diffX * 0.35)) * 28)));
-        }
-      } else {
-        if (leftHeld) deg = Math.min(140, deg + 55 * dt);
-        if (rightHeld) deg = Math.max(40, deg - 55 * dt);
-      }
+      if (leftHeld) deg = Math.min(140, deg + 55 * dt);
+      if (rightHeld) deg = Math.max(40, deg - 55 * dt);
 
       speedSlider.value = Math.round(v);
       angleSlider.value = Math.round(deg);
@@ -1284,7 +1146,6 @@
 
       drawSpeedDial(v);
       drawAngleDial(deg);
-      drawSteeringWheel(deg);
       renderUnit7Lab(v, deg);
 
       playerCar.position.x += (vx / 14) * dt;
@@ -1353,7 +1214,6 @@
       }
       collisionBanner.classList.toggle("active", collisionCooldown > 0);
 
-      // 3D Vector Arrows
       const scale = 0.085;
       const startPos = new THREE.Vector3(playerCar.position.x, 0.25, -2.4);
       const endPos = new THREE.Vector3(startPos.x + vx * scale, 0.25, startPos.z - vy * scale);
